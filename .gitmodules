@@ -34,3 +34,6 @@
 [submodule "lib/ogagila"]
 	path = lib/ogagila
 	url = https://github.com/c2j/ogagila
+[submodule "lib/hepta-dbcli"]
+	path = lib/hepta-dbcli
+	url = git@github.com:c2j/hepta-dbcli.git
