@@ -34,7 +34,7 @@ GaussDB Heptadecagon 是围绕 GaussDB / openGauss 的 **一组开源开发者�
 
 | 工具 | 定位 | 语言 | 架构图 | 一句话说明 |
 |------|------|------|------|-----------|
-| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | 基石 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogsql-parser/ogsql-parser-architecture.html) | 手写递归下降 SQL 解析器，717 关键字、180+ 语句类型、1646 测试用例，openGauss/GaussDB 全方言覆盖；4-way 对比评测领先 sqlparser-rs/pglast/JSqlParser（吞吐 2.4–423×，GaussDB 方言 100% 成功率） |
+| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | 基石 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogsql-parser/ogsql-parser-architecture.html) | 手写递归下降 SQL 解析器，724 关键字、219+ 语句类型、1980+ 测试用例、53 条反模式 lint 规则，openGauss/GaussDB 全方言覆盖；4-way 对比评测领先 sqlparser-rs/pglast/JSqlParser（吞吐 2.4–423×，GaussDB 方言 100% 成功率） |
 | [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) | 诊断 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogexplain-analyzer/ogexplain-analyzer-architecture.html) | EXPLAIN 执行计划解析 + 25 条诊断规则，自动输出优化建议，MCP Server 模式；诊断准确率以 [`ogagila`](https://github.com/c2j/ogagila) 示例库为 benchmark（Precision/Recall/F1） |
 | [**metamorphosis**](https://github.com/c2j/metamorphosis) | 重写 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/metamorphosis/metamorphosis-architecture.html) | SQL 语义重写引擎，基于 AST 的可插拔规则链，安全/条件/人工三级执行策略 |
 | [**codeweb**](https://github.com/c2j/codeweb) | 图谱 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/codeweb/codeweb-architecture.html) | 跨 SQL + Java + MyBatis 的语义调用图，`Java 方法 → Mapper → SQL → 存储过程` 全链路追踪，MCP Server 模式 |
@@ -43,8 +43,8 @@ GaussDB Heptadecagon 是围绕 GaussDB / openGauss 的 **一组开源开发者�
 | [**flux-gauss**](https://github.com/c2j/flux-gauss) | 迁移 | Python | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/flux-gauss/flux-gauss-architecture.html) | GaussDB 存储过程 → Java + iBatis 服务自动转换，MCP Server 模式 |
 | [**SP-Complexity-Evaluator**](https://github.com/c2j/SP-Complexity-Evaluator) | 评估 | Java | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/SP-Complexity-Evaluator/SP-Complexity-Evaluator-architecture.html) | SQL 和存储过程复杂度评估服务，支持 Oracle/Gauss/Hive 多方言 |
 | [**rust-opengauss**](https://github.com/c2j/rust-opengauss) | 驱动 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/rust-opengauss/rust-opengauss-architecture.html) | GaussDB / openGauss 原生 Rust 驱动 + MCP Server，零 FFI 依赖，支持 SHA256/SM3 等国密认证 |
-| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | 客户端 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/hepta-dbcli/hepta-dbcli-architecture.html) | 多数据库 CLI + MCP Server，支持 MySQL/PolarDB-X/Oracle/GaussDB，一次性执行 + 交互式 REPL + OS 密钥链，只读安全 |
-| [**astgrep**](https://github.com/c2j/astgrep) | 安全 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/astgrep/astgrep-architecture.html) | 多语言静态代码安全分析(SAST),Semgrep 风格规则 + 污点分析,GaussDB 方言走 ogsql-parser |
+| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | 客户端 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/hepta-dbcli/hepta-dbcli-architecture.html) | 多数据库 CLI + MCP Server，支持 MySQL/PolarDB-X/Oracle/GaussDB，一次性执行 + 交互式 REPL + 跨库 delta-diff + OS 密钥链，只读安全 |
+| [**astgrep**](https://github.com/c2j/astgrep) | 安全 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/astgrep/astgrep-architecture.html) | 多语言静态代码安全分析(SAST)，Semgrep 风格规则 + 污点分析，GaussDB 方言走 ogsql-parser，MCP Server 模式 |
 | [**CodeRoughcollie**](https://github.com/c2j/CodeRoughcollie) | 评审 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/CodeRoughcollie/CodeRoughcollie-architecture.html) | 静态 + 动态混合代码审核，消费 ogexplain-analyzer 28 条规则 + 真实 EXPLAIN + 复杂度评估 + astgrep 安全规则 |
 
 ---
@@ -79,7 +79,7 @@ GaussDB Heptadecagon 是围绕 GaussDB / openGauss 的 **一组开源开发者�
                       └────────────────────────────────────────────────────────────┘
 ```
 
-**ogsql-parser** 是整个工具集的基石——ogexplain-analyzer、metamorphosis、codeweb、astgrep 均直接消费其 AST 输出。**rust-opengauss** 提供原生 Rust 驱动和 MCP Server，让 AI 助手直连 GaussDB/openGauss。**hepta-dbcli** 是基石层的多数据库客户端（understructure）——覆盖 MySQL/PolarDB-X/Oracle/GaussDB，为异构迁移场景提供统一的 CLI/REPL/MCP 入口。**CodeRoughcollie** 是顶层集大成者——它消费 ogexplain-analyzer 的 28 条诊断规则、ogsql-complexity 复杂度评分、rust-opengauss 的真实 EXPLAIN 能力、astgrep 的安全规则，将全生态能力汇聚为一套代码审核流程。全部 12 个工具中有 **8 个已内置 MCP Server**（共 51 个 MCP 工具），AI 助手可覆盖从解析、诊断、重写、图谱、迁移到安全扫描的完整链路。其他工具独立运行，但共享相同的设计哲学：精确、高性能、对 GaussDB 方言的一等支持。
+**ogsql-parser** 是整个工具集的基石——ogexplain-analyzer、metamorphosis、codeweb、astgrep 均直接消费其 AST 输出。**rust-opengauss** 提供原生 Rust 驱动和 MCP Server，让 AI 助手直连 GaussDB/openGauss。**hepta-dbcli** 是基石层的多数据库客户端（understructure）——覆盖 MySQL/PolarDB-X/Oracle/GaussDB，为异构迁移场景提供统一的 CLI/REPL/MCP 入口。**CodeRoughcollie** 是顶层集大成者——它消费 ogexplain-analyzer 的 28 条诊断规则、ogsql-complexity 复杂度评分、rust-opengauss 的真实 EXPLAIN 能力、astgrep 的安全规则，将全生态能力汇聚为一套代码审核流程。全部 12 个工具中有 **9 个已内置可运行 MCP Server**（共 62 个 MCP 工具），AI 助手可覆盖从解析、诊断、重写、图谱、迁移、安全扫描到跨库比对的完整链路。CodeRoughcollie 的 `cr-mcp-server` 已实现为库（6 个工具）但尚未接入可运行入口。其他工具独立运行，但共享相同的设计哲学：精确、高性能、对 GaussDB 方言的一等支持。
 
 
 ### 架构图
@@ -100,14 +100,15 @@ GaussDB Heptadecagon 是围绕 GaussDB / openGauss 的 **一组开源开发者�
 
 整个工具集的地基。不依赖解析器生成器，纯手写递归下降。
 
-- **717 个关键字**、180+ AST 语句类型
+- **724 个关键字**、219+ AST 语句类型
 - 完整 PL/pgSQL 支持（DO、匿名块、游标、异常处理、GOTO、FORALL...）
-- 完整 DDL/DDL 覆盖（CREATE TABLE、ALTER TABLE、PACKAGE、TRIGGER...）
+- 完整 DDL/DML 覆盖（CREATE TABLE、ALTER TABLE、PACKAGE、TRIGGER...）
 - iBatis/MyBatis XML 解析 + Java 源码 SQL 提取
+- **53 条反模式 lint 规则**（禁止 / 性能 / 谨慎 / 建议四级）
 - MCP Server / HTTP API / TUI / CLI 四种接口
 - SQL ↔ JSON 无损往返
-- 1646 测试用例，openGauss 全量回归测试通过
-- **性能与准确率对比**（v0.8.3 评测）：在 9,612 条 GaussDB 官方回归语料上 4-way 对比 sqlparser-rs / pglast / JSqlParser ——
+- 1980+ 单元测试，1409/1409 openGauss 全量回归测试通过
+- **性能与准确率对比**（v0.10.0，评测数据 2026-06）：在 9,612 条 GaussDB 官方回归语料上 4-way 对比 sqlparser-rs / pglast / JSqlParser ——
   - 吞吐 **356,866 q/s**：同语言快 sqlparser-rs **2.4×**、快 pglast **12.7×**、快 JSqlParser **423×**
   - GaussDB 方言解析成功率 **100%**（pglast 79.2% / JSqlParser 78.3%，失败集中在 `DISTRIBUTE BY`、`PARTITION BY RANGE`、`/*+ Hint */` 等 openGauss 扩展语法）
   - 中位延迟 1.97 µs，内存 6.2 MB，冷启动 2.5 ms
@@ -132,8 +133,9 @@ GaussDB Heptadecagon 是围绕 GaussDB / openGauss 的 **一组开源开发者�
 
 - 消费 ogsql-parser 的 AST，从不直接解析 SQL
 - 可插拔规则链：Safe（自动执行）、Conditional（前置检查）、Manual（仅建议）
-- 内置规则：`SELECT *` 展开为显式列、WHERE 等值条件唯一性探测...
-- CLI + MCP Tool 接口
+- 内置规则：`SELECT *` 展开为显式列、WHERE 等值条件唯一性探测、存储过程内联...
+- 双重等价性验证：QED（SMT/Z3）+ VeriEQL（有界模型检测）
+- CLI + MCP Tool 接口（6 个工具：rewrite / suggest / list_rules / verify / extract_schema / inline_sql）
 - 规则扩展只需实现 `DiagnosticRule` trait
 
 ### codeweb — 语义代码图谱
@@ -153,7 +155,8 @@ GaussDB Heptadecagon 是围绕 GaussDB / openGauss 的 **一组开源开发者�
 
 - 全文搜索 / 精确匹配 / 通配符 / 正则，四种模式
 - **直接执行 SQL**：`SELECT * FROM sheet_1_0 WHERE ...`
-- MCP Server 模式：让 AI 助手直接操作你的 Excel
+- 多格式：Excel / CSV / HTML / Markdown / Word / PPT / DBF / XML / PDF / Parquet / ZIP / TAR
+- MCP Server 模式：19 个工具（导入、搜索、SQL、读写、物化临时表、导出、保存）
 - 跨平台：Windows / macOS (Intel + Apple Silicon) / Linux (x64 + ARM64)
 
 ### WDRProbe — WDR 报告分析
@@ -194,9 +197,10 @@ GaussDB / openGauss 的原生 Rust 数据库驱动，零 FFI 依赖（无 libpq�
 
 Heptadecagon 的基石层多数据库客户端（understructure），CLI + MCP Server 双形态，覆盖 MySQL / PolarDB-X / Oracle / GaussDB。
 
-- **MCP Server 模式（默认）**：stdio 传输，只读安全强制（仅 SELECT / EXPLAIN / SHOW / DESCRIBE），6 个工具
+- **MCP Server 模式（默认）**：stdio 传输，只读安全强制（仅 SELECT / EXPLAIN / SHOW / DESCRIBE），7 个工具
 - **一次性 CLI**：命令行 / 文件 / stdin 三种 SQL 输入，table / json / vertical / csv 四种输出格式
 - **交互式 REPL**：数据库感知的 SQL 提示符，多行编辑、历史记录、dot 命令（`.connect` / `.save` / `.output`…）
+- **跨库 delta-diff**：hashdiff / joindiff / bucketdiff / iblt / keyeddiff 策略；MCP `delta_diff` 只做比对并返回 JSON；增量 / checkpoint / csv·jsonl·json 导出 / SQL 补丁 `--apply-to` 仅 CLI
 - **多连接管理**：`~/.hepta-dbcli.toml` 多连接配置，按连接独立超时（statement_timeout / connection_max_lifetime）
 - **OS 密钥链**：密码存 macOS Keychain / Linux Secret Service，明文配置自动迁移
 - 特性开关按需启用方言：`--features "oracle,gaussdb"`
@@ -209,7 +213,7 @@ Heptadecagon 的基石层多数据库客户端（understructure），CLI + MCP S
 - 模式匹配 + 元变量捕获 + 污点分析（Source → Sink，支持 sanitizer）
 - 多方言 SQL：GaussDB / OpenGauss → ogsql-parser；PolarDB-MySQL → sqlparser-rs
 - 6 种输出格式：JSON / YAML / SARIF / Text / XML / HTML
-- 三种接口：CLI（主）、Web（Axum REST API）、GUI（egui 桌面）
+- 四种接口：CLI（主）、MCP Server（`astgrep mcp`，4 个工具）、Web（Axum REST API）、GUI（egui 桌面）
 - 检测场景：SQL 注入、XSS、认证漏洞、敏感数据流
 - Semgrep 兼容性努力进行中
 
@@ -221,30 +225,32 @@ Heptadecagon 的基石层多数据库客户端（understructure），CLI + MCP S
 - **动态审核（核心竞争力）**：通过 rust-opengauss 连接 GaussDB 执行真实 `EXPLAIN (ANALYZE, COSTS, BUFFERS)`，获取实际代价与算子——这是任何纯静态 SAST 工具无法做到的
 - **复杂度评估**：直接复用 ogsql-complexity 评分（`analyze()` / `gauss_analyze()`），与生态口径统一，支持基线增量对比
 - **降级策略**：无数据库连接时自动回退静态分析，报告标注 `[EXPLAIN 降级：静态分析]`
-- **13-crate workspace**：cr-core / cr-db / cr-audit-static / cr-audit-explain / cr-audit-complexity / cr-audit-impact / cr-plugin / cr-git / cr-config / cr-report / cr-mcp-server / cr-cli
+- **13-crate workspace**：cr-core / cr-db / cr-audit-static / cr-audit-explain / cr-audit-complexity / cr-audit-impact / cr-plugin / cr-git / cr-config / cr-report / cr-mcp-server / cr-cli / cr-server
 - **三种报告格式**：Markdown / JSON / SARIF（适配 CI/CD 流水线）
 - **退出码门禁**：Critical → exit 1（阻断 CI），Warning → exit 0（仅报告）
 - **安全加固**：连接用户仅 `EXPLAIN` 权限、密码走 OS 密钥链、SQL 注入防护（ogsql-parser 预校验）
-- **三期规划**：插件化规则体系（C ABI）、MCP Server（基于 rmcp）、语义影响分析（集成 codeweb）
+- **MCP Server**：`cr-mcp-server` 已实现 6 个工具（`audit_sql` / `explain_sql` / `list_rules` / `audit_files` / `compare_baseline` / `suggest_fix`），目前为库 crate，尚未接入 `coderc mcp` 可运行入口
+- **三期规划**：插件化规则体系（C ABI）、MCP 可运行入口、语义影响分析（集成 codeweb）
 
 ---
 
 ## MCP 生态
 
-12 个工具中已内置 **8 个 MCP Server**，共 **51 个 MCP 工具**，AI 助手（Claude Desktop、Cursor、VS Code Copilot Chat 等）可通过 stdio JSON-RPC 直接调用。
+12 个工具中已内置 **9 个可运行 MCP Server**，共 **62 个 MCP 工具**，AI 助手（Claude Desktop、Cursor、VS Code Copilot Chat 等）可通过 stdio JSON-RPC 直接调用。
 
 | 工具 | MCP 工具数 | 能力 |
 |------|-----------|------|
 | [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | 7 | SQL 解析、格式化、校验、JSON 往返、XML/Java SQL 提取 |
 | [**rust-opengauss**](https://github.com/c2j/rust-opengauss) | 6 | 数据库连接、表结构查询、只读 SQL 执行、执行计划 |
-| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | 6 | 多数据库（MySQL/PolarDB-X/Oracle/GaussDB）连接、表结构查询、只读 SQL 执行、执行计划 |
-| [**metamorphosis**](https://github.com/c2j/metamorphosis) | 5 | SQL 重写、探针建议、规则列表、等价性验证、Schema 提取 |
-| [**grep-excel**](https://github.com/c2j/grep-excel) | 14 | Excel/CSV 导入、搜索、SQL 执行、数据读写、保存导出 |
+| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | 7 | 多数据库连接、表结构查询、只读 SQL 执行、执行计划、跨库 delta-diff |
+| [**metamorphosis**](https://github.com/c2j/metamorphosis) | 6 | SQL 重写、探针建议、规则列表、等价性验证、Schema 提取、存储过程内联 |
+| [**grep-excel**](https://github.com/c2j/grep-excel) | 19 | Excel/CSV 导入、搜索、SQL 执行、数据读写、物化临时表、导出、保存 |
 | [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) | 5 | 执行计划诊断、计划解析、规则列表、优化建议、复杂度评分 |
 | [**codeweb**](https://github.com/c2j/codeweb) | 6 | 图谱统计、节点列表、节点详情、调用链追踪、SQL 搜索、声明式查询 |
 | [**flux-gauss**](https://github.com/c2j/flux-gauss) | 2 | 存储过程校验、存储过程转 Java 项目 |
+| [**astgrep**](https://github.com/c2j/astgrep) | 4 | 代码分析、规则校验、规则列表、语言列表 |
 
-所有 MCP Server 均基于 [rmcp](https://crates.io/crates/rmcp) Rust SDK 实现（flux-gauss 同时提供 Python 引擎），统一 stdio 传输，配置方式一致：
+所有可运行 MCP Server 均基于 [rmcp](https://crates.io/crates/rmcp) Rust SDK 实现（flux-gauss 同时提供 Python FastMCP 引擎），统一 stdio 传输，配置方式一致：
 
 ```json
 {
@@ -254,12 +260,34 @@ Heptadecagon 的基石层多数据库客户端（understructure），CLI + MCP S
     "ogsql":    { "command": "/path/to/ogsql-mcp" },
     "ogexplain":{ "command": "/path/to/ogexplain-mcp" },
     "codeweb":  { "command": "/path/to/codeweb", "args": ["mcp", "--project", "/path/to/project"] },
-    "metamorphosis": { "command": "/path/to/metamorphosis", "args": ["mcp"] }
+    "metamorphosis": { "command": "/path/to/metamorphosis", "args": ["mcp"] },
+    "grep-excel": { "command": "/path/to/grep_excel", "args": ["--mcp"] },
+    "flux-gauss": { "command": "/path/to/fluxgauss-mcp" },
+    "astgrep":  { "command": "/path/to/astgrep", "args": ["mcp"] }
   }
 }
 ```
 
-> **注**：astgrep 走 Axum REST API 路线，未内置 MCP Server，与上述 8 个 MCP 工具形成互补——适合 IDE 插件与 CI/CD 流水线集成场景。CodeRoughcollie（`cr-mcp-server`）MCP Server 正在三期开发中，届时将集成全生态审核能力。
+> **注**：WDRProbe 是桌面应用（Tauri IPC），SP-Complexity-Evaluator 走 Spring Boot REST，二者按设计不提供 MCP。CodeRoughcollie 的 `cr-mcp-server` 已实现 6 个工具（库 crate），尚未接入 `coderc mcp` 可运行入口。
+
+### CLI ↔ MCP 覆盖
+
+核心分析/转换能力已有 MCP 对应；交互式界面、写操作、运维入口按设计留在 CLI。
+
+| 工具 | CLI 核心能力 | MCP 覆盖 | 缺口 |
+|------|-------------|----------|------|
+| ogsql-parser | parse / format / validate / tokenize / json2sql / parse-xml / parse-java / validate-xml / validate-java | 前 7 项有同名工具 | `validate_xml`、`validate_java`；`--extract-sql` / `--schema-json` / `--procedure` 无 MCP 参数 |
+| rust-opengauss | cli（SQL/REPL）/ check / store-password | `execute_query`、`get_execution_plan`、表/连接查询 | `check`、`store-password`；MCP 只读，CLI 可跑 DML/DDL |
+| hepta-dbcli | cli / check / store-password / **delta-diff** | 6 个查询工具 + `delta_diff`（比对，返回 JSON） | `check`、`store-password`；增量 / checkpoint / 导出 / SQL 补丁 `--apply-to` 仅 CLI |
+| ogexplain-analyzer | analyze / explain / optimize / mcp | analyze / parse / list_rules / suggestions / complexity | `optimize` 闭环重写、连库 `explain` 无独立 MCP 工具 |
+| metamorphosis | rewrite / suggest / show-rules / verify / inline | 6 个工具一一对应 | 无 |
+| codeweb | 18 个子命令（init/analyze/trace/query/impact…） | 查询类 6 个工具 | 图谱构建与管理（init/analyze/diff/export/import/merge/dedup/impact）仅 CLI |
+| grep-excel | TUI / 一次性搜索 / SQL / `--exec` | 19 个工具，与 `--exec` 1:1 | 无 |
+| flux-gauss | validate + convert（`-c/-o/-s`） | `validate_sql` + `convert_sql` | 无 |
+| astgrep | analyze / validate / list / languages / migrate / init | 前 4 项有对应工具 | `migrate`、`init`、`update` 为工程脚手架，不进 MCP |
+| CodeRoughcollie | `coderc audit` / `doctor` | 库内 6 个工具已实现 | **无运行入口**（缺 `coderc mcp`）；`doctor` 无 MCP |
+| WDRProbe | import/list/analyze/audit/export/diagnose/rewrite + 桌面 | — | 按设计无 MCP（Tauri IPC） |
+| SP-Complexity-Evaluator | REST + `test_from_file.sh` | — | 按设计无 MCP（Spring Boot REST） |
 
 ### MCP 工具协作链路
 
@@ -275,7 +303,7 @@ ogsql-parser-mcp（格式化 → 校验语法）
 
 ### 典型协作场景
 
-下面三个场景展示大模型如何编排 8 个 MCP Server 完成真实开发任务——每一步都有工具兜底，大模型负责理解意图、编排流程、产出最终代码。
+下面三个场景展示大模型如何编排 MCP Server 完成真实开发任务——每一步都有工具兜底，大模型负责理解意图、编排流程、产出最终代码。
 
 #### 场景一：编写 Java 服务 + iBatis Mapper SQL
 
@@ -363,9 +391,9 @@ GaussDB / openGauss 生态目前面临的现实困境：
 | **性能诊断粗糙** | EXPLAIN 输出需要人工逐行分析 | ogexplain-analyzer 自动化 25 条诊断规则 |
 | **代码关系黑盒** | 大型项目的 SQL-存储过程-Java 调用链不可见 | codeweb 构建完整的语义调用图 |
 | **SQL 质量不可控** | 缺乏客观的 SQL 复杂度量化和重写工具 | metamorphosis + SP-Complexity-Evaluator |
-| **方言差异大** | openGauss 特有语法（Streaming、CStore、Vector...）无专用解析器 | ogsql-parser 全方言覆盖，1646 测试；4-way 对比评测 GaussDB 语料成功率 100%（pglast 79.2% / JSqlParser 78.3%） |
-| **应用代码安全扫描缺失** | GaussDB 项目缺少针对 Java/Python + SQL 的统一安全扫描 | astgrep 提供多语言 SAST，GaussDB 方言一等支持 |
-| **AI 工具无法直连数据库** | 缺少让 AI 助手安全访问 GaussDB 的标准接口 | 12 个工具中已内置 8 个 MCP Server（共 51 个工具），覆盖直连数据库、SQL 解析、诊断、重写、图谱、迁移、数据操作、安全扫描全链路 |
+| **方言差异大** | openGauss 特有语法（Streaming、CStore、Vector...）无专用解析器 | ogsql-parser 全方言覆盖，1980+ 测试；4-way 对比评测 GaussDB 语料成功率 100%（pglast 79.2% / JSqlParser 78.3%） |
+| **应用代码安全扫描缺失** | GaussDB 项目缺少针对 Java/Python + SQL 的统一安全扫描 | astgrep 提供多语言 SAST + MCP Server，GaussDB 方言一等支持 |
+| **AI 工具无法直连数据库** | 缺少让 AI 助手安全访问 GaussDB 的标准接口 | 12 个工具中已内置 9 个可运行 MCP Server（共 62 个工具），覆盖直连数据库、SQL 解析、诊断、重写、图谱、迁移、数据操作、安全扫描全链路 |
 | **代码审核碎片化** | SQL 反模式、执行计划风险、复杂度、安全漏洞散落在不同工具，缺乏统一审核 | CodeRoughcollie 提供静态 + 动态混合审核，一键聚合全生态 28 条诊断规则 + 真实 EXPLAIN + 复杂度评估 + 安全扫描 |
 
 ---
@@ -420,14 +448,14 @@ cd CodeRoughcollie && cargo build --workspace
 
 ## 路线图
 
-- [ ] **ogsql-parser**: 更多 GaussDB 特有语法覆盖、性能优化
-- [ ] **metamorphosis**: 扩充重写规则库、添加 SQL 等价性验证
-- [ ] **codeweb**: 支持更多语言（Kotlin、Go）、增强可视化
-- [ ] **ogexplain-analyzer**: 新增分布式查询诊断规则
+- [ ] **ogsql-parser**: 更多 GaussDB 特有语法覆盖；MCP 补齐 `validate_xml` / `validate_java`
+- [x] **metamorphosis**: SQL 等价性验证（QED + VeriEQL）已落地；继续扩充重写规则库
+- [ ] **codeweb**: 支持更多语言（Kotlin、Go）、增强可视化；MCP 补齐图谱构建类命令
+- [ ] **ogexplain-analyzer**: 新增分布式查询诊断规则；MCP 补齐 `optimize` 闭环
 - [ ] **grep-excel**: 增量导入、更大文件支持
-- [ ] **astgrep**: 完成 Semgrep 兼容性、扩充 GaussDB 安全规则库
-- [ ] **hepta-dbcli**: 扩展 PostgreSQL/openGauss 方言支持、丰富 REPL 能力
-- [ ] **CodeRoughcollie**: 完成插件化规则体系（C ABI）、MCP Server、语义影响分析（集成 codeweb）
+- [x] **astgrep**: MCP Server（4 个工具）已落地；继续完成 Semgrep 兼容性、扩充 GaussDB 安全规则库
+- [x] **hepta-dbcli**: 跨库 delta-diff（CLI + MCP）已落地；继续扩展 PostgreSQL 方言、丰富 REPL
+- [ ] **CodeRoughcollie**: 将 `cr-mcp-server` 接入 `coderc mcp` 可运行入口；插件化规则体系（C ABI）；语义影响分析（集成 codeweb）
 - [ ] **生态整合**: 统一 CLI 入口、跨工具工作流
 
 ---
@@ -482,7 +510,7 @@ Each tool works independently while forming an organic whole through the shared 
 
 | Tool | Role | Lang | Architecture | Summary |
 |------|------|------|------|---------|
-| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | Foundation | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogsql-parser/ogsql-parser-architecture.html) | Hand-written recursive descent SQL parser — 717 keywords, 180+ statement types, 1646 tests, full openGauss/GaussDB dialect coverage; 4-way benchmark vs sqlparser-rs/pglast/JSqlParser — 2.4–423× throughput, 100% GaussDB dialect success |
+| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | Foundation | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogsql-parser/ogsql-parser-architecture.html) | Hand-written recursive descent SQL parser — 724 keywords, 219+ statement types, 1980+ tests, 53 anti-pattern lint rules, full openGauss/GaussDB dialect coverage; 4-way benchmark vs sqlparser-rs/pglast/JSqlParser — 2.4–423× throughput, 100% GaussDB dialect success |
 | [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) | Diagnostics | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogexplain-analyzer/ogexplain-analyzer-architecture.html) | EXPLAIN plan parser + 25 diagnostic rules with optimization suggestions, MCP Server mode; diagnostic accuracy benchmarked against the [`ogagila`](https://github.com/c2j/ogagila) sample DB (Precision/Recall/F1) |
 | [**metamorphosis**](https://github.com/c2j/metamorphosis) | Rewriting | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/metamorphosis/metamorphosis-architecture.html) | SQL semantic rewriting engine with pluggable rule chain on AST |
 | [**codeweb**](https://github.com/c2j/codeweb) | Graph | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/codeweb/codeweb-architecture.html) | Cross SQL + Java + MyBatis semantic call graph — full `Java Method → Mapper → SQL → Stored Procedure` chain tracing, MCP Server mode |
@@ -491,8 +519,8 @@ Each tool works independently while forming an organic whole through the shared 
 | [**flux-gauss**](https://github.com/c2j/flux-gauss) | Migration | Python | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/flux-gauss/flux-gauss-architecture.html) | GaussDB stored procedure → Java + iBatis service auto-conversion, MCP Server mode |
 | [**SP-Complexity-Evaluator**](https://github.com/c2j/SP-Complexity-Evaluator) | Assessment | Java | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/SP-Complexity-Evaluator/SP-Complexity-Evaluator-architecture.html) | SQL and stored procedure complexity scoring service with multi-dialect support |
 | [**rust-opengauss**](https://github.com/c2j/rust-opengauss) | Driver | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/rust-opengauss/rust-opengauss-architecture.html) | Native GaussDB / openGauss Rust driver + MCP Server, zero FFI, SHA256/SM3 auth support |
-| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | Client | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/hepta-dbcli/hepta-dbcli-architecture.html) | Multi-database CLI + MCP Server for MySQL/PolarDB-X/Oracle/GaussDB — one-shot execution, interactive REPL, OS keychain, read-only safety |
-| [**astgrep**](https://github.com/c2j/astgrep) | Security | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/astgrep/astgrep-architecture.html) | Multi-language static code security analysis (SAST), Semgrep-style rules + taint analysis, GaussDB dialect via ogsql-parser |
+| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | Client | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/hepta-dbcli/hepta-dbcli-architecture.html) | Multi-database CLI + MCP Server for MySQL/PolarDB-X/Oracle/GaussDB — one-shot execution, interactive REPL, cross-DB delta-diff, OS keychain, read-only safety |
+| [**astgrep**](https://github.com/c2j/astgrep) | Security | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/astgrep/astgrep-architecture.html) | Multi-language static code security analysis (SAST), Semgrep-style rules + taint analysis, GaussDB dialect via ogsql-parser, MCP Server mode |
 | [**CodeRoughcollie**](https://github.com/c2j/CodeRoughcollie) | Review | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/CodeRoughcollie/CodeRoughcollie-architecture.html) | Static + dynamic hybrid code review — consumes ogexplain-analyzer's 28 diagnostic rules + real EXPLAIN + complexity scoring + astgrep security rules |
 
 ---
@@ -529,7 +557,7 @@ Each tool works independently while forming an organic whole through the shared 
                       └────────────────────────────────────────────────────────────┘
 ```
 
-**ogsql-parser** is the foundation — ogexplain-analyzer, metamorphosis, codeweb, and astgrep all consume its AST output directly. **rust-opengauss** provides a native Rust driver and MCP Server, enabling AI assistants to connect directly to GaussDB/openGauss. **hepta-dbcli** is the multi-database client of the foundation layer (an "understructure" of Heptadecagon) — covering MySQL/PolarDB-X/Oracle/GaussDB with a unified CLI/REPL/MCP entry point for heterogeneous migration scenarios. **CodeRoughcollie** is the top integration layer — it consumes ogexplain-analyzer's 28 diagnostic rules, ogsql-complexity scoring, rust-opengauss's real EXPLAIN capability, and astgrep's security rules, unifying the entire ecosystem into a single code review workflow. **8 out of 12 tools now ship with built-in MCP Servers** (51 MCP tools total), giving AI assistants end-to-end coverage from parsing, diagnostics, rewriting, code graphing, migration, to security scanning. The other tools operate independently but share the same design philosophy: precision, high performance, and first-class GaussDB dialect support.
+**ogsql-parser** is the foundation — ogexplain-analyzer, metamorphosis, codeweb, and astgrep all consume its AST output directly. **rust-opengauss** provides a native Rust driver and MCP Server, enabling AI assistants to connect directly to GaussDB/openGauss. **hepta-dbcli** is the multi-database client of the foundation layer (an "understructure" of Heptadecagon) — covering MySQL/PolarDB-X/Oracle/GaussDB with a unified CLI/REPL/MCP entry point for heterogeneous migration scenarios. **CodeRoughcollie** is the top integration layer — it consumes ogexplain-analyzer's 28 diagnostic rules, ogsql-complexity scoring, rust-opengauss's real EXPLAIN capability, and astgrep's security rules, unifying the entire ecosystem into a single code review workflow. **9 out of 12 tools now ship with runnable MCP Servers** (62 MCP tools total), giving AI assistants end-to-end coverage from parsing, diagnostics, rewriting, code graphing, migration, security scanning, to cross-database comparison. CodeRoughcollie's `cr-mcp-server` is implemented as a library (6 tools) but not yet wired to a runnable entry point. The other tools operate independently but share the same design philosophy: precision, high performance, and first-class GaussDB dialect support.
 
 
 ### Architecture Diagrams
@@ -550,9 +578,10 @@ All diagrams are generated with [archify](https://github.com/tt-a1i/archify) as 
 
 The multi-database client of Heptadecagon's foundation layer, dual-mode CLI + MCP Server, covering MySQL / PolarDB-X / Oracle / GaussDB.
 
-- **MCP Server mode (default)**: stdio transport, read-only safety enforcement (SELECT / EXPLAIN / SHOW / DESCRIBE only), 6 tools
+- **MCP Server mode (default)**: stdio transport, read-only safety enforcement (SELECT / EXPLAIN / SHOW / DESCRIBE only), 7 tools
 - **One-shot CLI**: SQL from command line / file / stdin, output as table / json / vertical / csv
 - **Interactive REPL**: database-aware SQL prompt with multi-line editing, history, and dot commands (`.connect` / `.save` / `.output`…)
+- **Cross-DB delta-diff**: hashdiff / joindiff / bucketdiff / iblt / keyeddiff strategies; MCP `delta_diff` is compare-only (JSON report); incremental / checkpoint / csv·jsonl·json export / SQL patch `--apply-to` stay CLI-only
 - **Multi-connection**: `~/.hepta-dbcli.toml` with per-connection timeout config (statement_timeout / connection_max_lifetime)
 - **OS keychain**: passwords in macOS Keychain / Linux Secret Service, automatic migration from plaintext configs
 - Feature-gated dialects: `--features "oracle,gaussdb"`
@@ -565,7 +594,7 @@ Multi-language static code security analysis tool (SAST), Semgrep-inspired, with
 - Pattern matching + metavariable capture + taint analysis (Source → Sink with sanitizer support)
 - Multi-dialect SQL: GaussDB / OpenGauss → ogsql-parser; PolarDB-MySQL → sqlparser-rs
 - 6 output formats: JSON / YAML / SARIF / Text / XML / HTML
-- Three interfaces: CLI (primary), Web (Axum REST API), GUI (egui desktop)
+- Four interfaces: CLI (primary), MCP Server (`astgrep mcp`, 4 tools), Web (Axum REST API), GUI (egui desktop)
 - Detection scenarios: SQL injection, XSS, authentication flaws, sensitive data flow
 - Semgrep compatibility work in progress
 
@@ -577,11 +606,12 @@ Static + dynamic hybrid code review tool that aggregates the entire ecosystem's 
 - **Dynamic review (core differentiator)**: connects to GaussDB via rust-opengauss to run real `EXPLAIN (ANALYZE, COSTS, BUFFERS)`, capturing actual cost and operators — something no pure static SAST tool can do
 - **Complexity scoring**: directly reuses ogsql-complexity (`analyze()` / `gauss_analyze()`), keeping evaluation criteria consistent across the ecosystem, with baseline delta comparison
 - **Graceful degradation**: automatically falls back to static analysis when no DB connection is available, annotating reports with `[EXPLAIN degraded: static analysis]`
-- **13-crate workspace**: cr-core / cr-db / cr-audit-static / cr-audit-explain / cr-audit-complexity / cr-audit-impact / cr-plugin / cr-git / cr-config / cr-report / cr-mcp-server / cr-cli
+- **13-crate workspace**: cr-core / cr-db / cr-audit-static / cr-audit-explain / cr-audit-complexity / cr-audit-impact / cr-plugin / cr-git / cr-config / cr-report / cr-mcp-server / cr-cli / cr-server
 - **Three report formats**: Markdown / JSON / SARIF (CI/CD pipeline ready)
 - **Exit-code gating**: Critical → exit 1 (blocks CI), Warning → exit 0 (report only)
 - **Security hardening**: DB user restricted to `EXPLAIN`-only, passwords via OS keychain, SQL injection prevention (ogsql-parser pre-validation)
-- **Phase 3 roadmap**: plugin rule system (C ABI), MCP Server (rmcp-based), semantic impact analysis (codeweb integration)
+- **MCP Server**: `cr-mcp-server` implements 6 tools (`audit_sql` / `explain_sql` / `list_rules` / `audit_files` / `compare_baseline` / `suggest_fix`) as a library crate; not yet wired to a `coderc mcp` runnable entry point
+- **Phase 3 roadmap**: plugin rule system (C ABI), runnable MCP entry point, semantic impact analysis (codeweb integration)
 
 ---
 
@@ -593,29 +623,30 @@ Static + dynamic hybrid code review tool that aggregates the entire ecosystem's 
 | **Crude performance diagnostics** | EXPLAIN output requires manual line-by-line analysis | ogexplain-analyzer automates 25 diagnostic rules |
 | **Invisible code relationships** | SQL-procedure-Java call chains are opaque in large projects | codeweb builds complete semantic call graphs |
 | **Uncontrolled SQL quality** | No objective complexity quantification or rewriting tools | metamorphosis + SP-Complexity-Evaluator |
-| **Dialect fragmentation** | No dedicated parser for openGauss-specific syntax | ogsql-parser with full dialect coverage, 1646 tests; 4-way benchmark shows 100% GaussDB dialect success vs 79% for pglast/JSqlParser |
-| **Uncontrolled application code security** | GaussDB projects lack a unified security scanner for Java/Python + SQL | astgrep provides multi-language SAST with first-class GaussDB dialect support |
-| **No AI-to-database bridge** | No standard interface for AI assistants to safely access GaussDB | 8 out of 12 tools ship with built-in MCP Servers (51 tools total), covering database connectivity, SQL parsing, diagnostics, rewriting, code graphing, migration, data operations, and security scanning |
+| **Dialect fragmentation** | No dedicated parser for openGauss-specific syntax | ogsql-parser with full dialect coverage, 1980+ tests; 4-way benchmark shows 100% GaussDB dialect success vs 79% for pglast/JSqlParser |
+| **Uncontrolled application code security** | GaussDB projects lack a unified security scanner for Java/Python + SQL | astgrep provides multi-language SAST + MCP Server with first-class GaussDB dialect support |
+| **No AI-to-database bridge** | No standard interface for AI assistants to safely access GaussDB | 9 out of 12 tools ship with runnable MCP Servers (62 tools total), covering database connectivity, SQL parsing, diagnostics, rewriting, code graphing, migration, data operations, and security scanning |
 | **Fragmented code review** | SQL antipatterns, execution plan risks, complexity, and security flaws are scattered across different tools with no unified review | CodeRoughcollie provides static + dynamic hybrid review, one-click aggregating all 28 ecosystem diagnostic rules + real EXPLAIN + complexity scoring + security scanning |
 
 ---
 
 ## MCP Ecosystem
 
-**8 out of 12 tools ship with built-in MCP Servers**, exposing **51 MCP tools** in total. AI assistants (Claude Desktop, Cursor, VS Code Copilot Chat, etc.) can invoke them directly via stdio JSON-RPC.
+**9 out of 12 tools ship with runnable MCP Servers**, exposing **62 MCP tools** in total. AI assistants (Claude Desktop, Cursor, VS Code Copilot Chat, etc.) can invoke them directly via stdio JSON-RPC.
 
 | Tool | MCP Tools | Capabilities |
 |------|-----------|-------------|
 | [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | 7 | SQL parsing, formatting, validation, JSON round-trip, XML/Java SQL extraction |
 | [**rust-opengauss**](https://github.com/c2j/rust-opengauss) | 6 | Database connectivity, table metadata, read-only SQL execution, execution plans |
-| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | 6 | Multi-database (MySQL/PolarDB-X/Oracle/GaussDB) connectivity, table metadata, read-only SQL execution, execution plans |
-| [**metamorphosis**](https://github.com/c2j/metamorphosis) | 5 | SQL rewriting, probe suggestions, rule listing, equivalence verification, schema extraction |
-| [**grep-excel**](https://github.com/c2j/grep-excel) | 14 | Excel/CSV import, search, SQL execution, data read/write, save/export |
+| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | 7 | Multi-database connectivity, table metadata, read-only SQL execution, execution plans, cross-DB delta-diff |
+| [**metamorphosis**](https://github.com/c2j/metamorphosis) | 6 | SQL rewriting, probe suggestions, rule listing, equivalence verification, schema extraction, procedure inlining |
+| [**grep-excel**](https://github.com/c2j/grep-excel) | 19 | Excel/CSV import, search, SQL execution, data read/write, temp-table materialize, export, save |
 | [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) | 5 | EXPLAIN diagnostics, plan parsing, rule listing, optimization suggestions, complexity scoring |
 | [**codeweb**](https://github.com/c2j/codeweb) | 6 | Graph stats, node listing, node detail, call-chain tracing, SQL search, declarative queries |
 | [**flux-gauss**](https://github.com/c2j/flux-gauss) | 2 | Stored procedure validation, stored procedure → Java project conversion |
+| [**astgrep**](https://github.com/c2j/astgrep) | 4 | Code analysis, rule validation, rule listing, language listing |
 
-All MCP Servers are built on the [rmcp](https://crates.io/crates/rmcp) Rust SDK (flux-gauss also provides a Python engine), using stdio transport with a consistent configuration pattern:
+All runnable MCP Servers are built on the [rmcp](https://crates.io/crates/rmcp) Rust SDK (flux-gauss also provides a Python FastMCP engine), using stdio transport with a consistent configuration pattern:
 
 ```json
 {
@@ -625,12 +656,34 @@ All MCP Servers are built on the [rmcp](https://crates.io/crates/rmcp) Rust SDK 
     "ogsql":     { "command": "/path/to/ogsql-mcp" },
     "ogexplain": { "command": "/path/to/ogexplain-mcp" },
     "codeweb":   { "command": "/path/to/codeweb", "args": ["mcp", "--project", "/path/to/project"] },
-    "metamorphosis": { "command": "/path/to/metamorphosis", "args": ["mcp"] }
+    "metamorphosis": { "command": "/path/to/metamorphosis", "args": ["mcp"] },
+    "grep-excel": { "command": "/path/to/grep_excel", "args": ["--mcp"] },
+    "flux-gauss": { "command": "/path/to/fluxgauss-mcp" },
+    "astgrep":   { "command": "/path/to/astgrep", "args": ["mcp"] }
   }
 }
 ```
 
-> **Note**: astgrep uses an Axum REST API instead of an MCP Server, complementing the 8 MCP-enabled tools above. It is a good fit for IDE plugins and CI/CD pipeline integration. CodeRoughcollie (`cr-mcp-server`) MCP Server is in phase 3 development and will integrate all ecosystem review capabilities when ready.
+> **Note**: WDRProbe is a desktop app (Tauri IPC) and SP-Complexity-Evaluator is a Spring Boot REST service — neither exposes MCP by design. CodeRoughcollie's `cr-mcp-server` implements 6 tools as a library crate and is not yet wired to a `coderc mcp` runnable entry point.
+
+### CLI ↔ MCP Coverage
+
+Core analysis/conversion capabilities have MCP counterparts. Interactive UIs, write operations, and ops entry points stay on the CLI by design.
+
+| Tool | CLI core | MCP coverage | Gaps |
+|------|----------|--------------|------|
+| ogsql-parser | parse / format / validate / tokenize / json2sql / parse-xml / parse-java / validate-xml / validate-java | First 7 have same-named tools | `validate_xml`, `validate_java`; no MCP params for `--extract-sql` / `--schema-json` / `--procedure` |
+| rust-opengauss | cli (SQL/REPL) / check / store-password | `execute_query`, `get_execution_plan`, table/connection queries | `check`, `store-password`; MCP is read-only, CLI can run DML/DDL |
+| hepta-dbcli | cli / check / store-password / **delta-diff** | 6 query tools + `delta_diff` (compare, JSON report) | `check`, `store-password`; incremental / checkpoint / export / SQL patch `--apply-to` are CLI-only |
+| ogexplain-analyzer | analyze / explain / optimize / mcp | analyze / parse / list_rules / suggestions / complexity | `optimize` closed-loop rewrite and live `explain` have no dedicated MCP tools |
+| metamorphosis | rewrite / suggest / show-rules / verify / inline | 6 tools, 1:1 | none |
+| codeweb | 18 subcommands (init/analyze/trace/query/impact…) | 6 query tools | graph build/manage (init/analyze/diff/export/import/merge/dedup/impact) is CLI-only |
+| grep-excel | TUI / one-shot search / SQL / `--exec` | 19 tools, 1:1 with `--exec` | none |
+| flux-gauss | validate + convert (`-c/-o/-s`) | `validate_sql` + `convert_sql` | none |
+| astgrep | analyze / validate / list / languages / migrate / init | First 4 have counterparts | `migrate`, `init`, `update` are project scaffolding, not MCP |
+| CodeRoughcollie | `coderc audit` / `doctor` | 6 tools implemented in-library | **no runnable entry** (missing `coderc mcp`); `doctor` has no MCP |
+| WDRProbe | import/list/analyze/audit/export/diagnose/rewrite + desktop | — | no MCP by design (Tauri IPC) |
+| SP-Complexity-Evaluator | REST + `test_from_file.sh` | — | no MCP by design (Spring Boot REST) |
 
 ### MCP Tool Collaboration
 
@@ -646,7 +699,7 @@ ogsql-parser-mcp (format → validate syntax)
 
 ### Typical Collaboration Scenarios
 
-The three scenarios below show how an LLM orchestrates the 8 MCP Servers to accomplish real development tasks — every step is backed by a tool, while the LLM focuses on understanding intent, orchestrating the flow, and producing the final code.
+The three scenarios below show how an LLM orchestrates the MCP Servers to accomplish real development tasks — every step is backed by a tool, while the LLM focuses on understanding intent, orchestrating the flow, and producing the final code.
 
 #### Scenario 1: Writing a Java Service + iBatis Mapper SQL
 
