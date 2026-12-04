@@ -34,18 +34,18 @@ GaussDB Heptadecagon 是围绕 GaussDB / openGauss 的 **一组开源开发者�
 
 | 工具 | 定位 | 语言 | 架构图 | 一句话说明 |
 |------|------|------|------|-----------|
-| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | 基石 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogsql-parser/ogsql-parser-architecture.html) | 手写递归下降 SQL 解析器，724 关键字、219+ 语句类型、1980+ 测试用例、53 条反模式 lint 规则，openGauss/GaussDB 全方言覆盖；4-way 对比评测领先 sqlparser-rs/pglast/JSqlParser（吞吐 2.4–423×，GaussDB 方言 100% 成功率） |
-| [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) | 诊断 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogexplain-analyzer/ogexplain-analyzer-architecture.html) | EXPLAIN 执行计划解析 + 25 条诊断规则，自动输出优化建议，MCP Server 模式；诊断准确率以 [`ogagila`](https://github.com/c2j/ogagila) 示例库为 benchmark（Precision/Recall/F1） |
-| [**metamorphosis**](https://github.com/c2j/metamorphosis) | 重写 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/metamorphosis/metamorphosis-architecture.html) | SQL 语义重写引擎，基于 AST 的可插拔规则链，安全/条件/人工三级执行策略 |
-| [**codeweb**](https://github.com/c2j/codeweb) | 图谱 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/codeweb/codeweb-architecture.html) | 跨 SQL + Java + MyBatis 的语义调用图，`Java 方法 → Mapper → SQL → 存储过程` 全链路追踪，MCP Server 模式 |
-| [**grep-excel**](https://github.com/c2j/grep-excel) | 数据 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/grep-excel/grep-excel-architecture.html) | 基于 DuckDB 的 Excel/CSV 搜索引擎，TUI 交互 + MCP Server 模式 |
-| [**WDRProbe**](https://github.com/c2j/WDRProbe) | 运维 | Rust+TS | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/WDRProbe/WDRProbe-architecture.html) | GaussDB WDR 报告桌面分析工具 |
-| [**flux-gauss**](https://github.com/c2j/flux-gauss) | 迁移 | Python | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/flux-gauss/flux-gauss-architecture.html) | GaussDB 存储过程 → Java + iBatis 服务自动转换，MCP Server 模式 |
-| [**SP-Complexity-Evaluator**](https://github.com/c2j/SP-Complexity-Evaluator) | 评估 | Java | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/SP-Complexity-Evaluator/SP-Complexity-Evaluator-architecture.html) | SQL 和存储过程复杂度评估服务，支持 Oracle/Gauss/Hive 多方言 |
-| [**rust-opengauss**](https://github.com/c2j/rust-opengauss) | 驱动 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/rust-opengauss/rust-opengauss-architecture.html) | GaussDB / openGauss 原生 Rust 驱动 + MCP Server，零 FFI 依赖，支持 SHA256/SM3 等国密认证 |
-| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | 客户端 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/hepta-dbcli/hepta-dbcli-architecture.html) | 多数据库 CLI + MCP Server，支持 MySQL/PolarDB-X/Oracle/GaussDB，一次性执行 + 交互式 REPL + 跨库 delta-diff + OS 密钥链，只读安全 |
-| [**astgrep**](https://github.com/c2j/astgrep) | 安全 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/astgrep/astgrep-architecture.html) | 多语言静态代码安全分析(SAST)，Semgrep 风格规则 + 污点分析，GaussDB 方言走 ogsql-parser，MCP Server 模式 |
-| [**CodeRoughcollie**](https://github.com/c2j/CodeRoughcollie) | 评审 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/CodeRoughcollie/CodeRoughcollie-architecture.html) | 静态 + 动态混合代码审核，消费 ogexplain-analyzer 28 条规则 + 真实 EXPLAIN + 复杂度评估 + astgrep 安全规则 |
+| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) [📄](https://c2j.github.io/ogsql-parser/) | 基石 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogsql-parser/ogsql-parser-architecture.html) | 手写递归下降 SQL 解析器，724 关键字、219+ 语句类型、1980+ 测试用例、53 条反模式 lint 规则，openGauss/GaussDB 全方言覆盖；4-way 对比评测领先 sqlparser-rs/pglast/JSqlParser（吞吐 2.4–423×，GaussDB 方言 100% 成功率） |
+| [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) [📄](https://c2j.github.io/ogexplain-analyzer/) | 诊断 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogexplain-analyzer/ogexplain-analyzer-architecture.html) | EXPLAIN 执行计划解析 + 25 条诊断规则，自动输出优化建议，MCP Server 模式；诊断准确率以 [`ogagila`](https://github.com/c2j/ogagila) 示例库为 benchmark（Precision/Recall/F1） |
+| [**metamorphosis**](https://github.com/c2j/metamorphosis) [📄](https://c2j.github.io/metamorphosis/) | 重写 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/metamorphosis/metamorphosis-architecture.html) | SQL 语义重写引擎，基于 AST 的可插拔规则链，安全/条件/人工三级执行策略 |
+| [**codeweb**](https://github.com/c2j/codeweb) [📄](https://c2j.github.io/codeweb/) | 图谱 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/codeweb/codeweb-architecture.html) | 跨 SQL + Java + MyBatis 的语义调用图，`Java 方法 → Mapper → SQL → 存储过程` 全链路追踪，MCP Server 模式 |
+| [**grep-excel**](https://github.com/c2j/grep-excel) [📄](https://c2j.github.io/grep-excel/) | 数据 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/grep-excel/grep-excel-architecture.html) | 基于 DuckDB 的 Excel/CSV 搜索引擎，TUI 交互 + MCP Server 模式 |
+| [**WDRProbe**](https://github.com/c2j/WDRProbe) [📄](https://c2j.github.io/WDRProbe/) | 运维 | Rust+TS | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/WDRProbe/WDRProbe-architecture.html) | GaussDB WDR 报告桌面分析工具 |
+| [**flux-gauss**](https://github.com/c2j/flux-gauss) [📄](https://c2j.github.io/flux-gauss/) | 迁移 | Python | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/flux-gauss/flux-gauss-architecture.html) | GaussDB 存储过程 → Java + iBatis 服务自动转换，MCP Server 模式 |
+| [**SP-Complexity-Evaluator**](https://github.com/c2j/SP-Complexity-Evaluator) [📄](https://c2j.github.io/SP-Complexity-Evaluator/) | 评估 | Java | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/SP-Complexity-Evaluator/SP-Complexity-Evaluator-architecture.html) | SQL 和存储过程复杂度评估服务，支持 Oracle/Gauss/Hive 多方言 |
+| [**rust-opengauss**](https://github.com/c2j/rust-opengauss) [📄](https://c2j.github.io/rust-opengauss/) | 驱动 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/rust-opengauss/rust-opengauss-architecture.html) | GaussDB / openGauss 原生 Rust 驱动 + MCP Server，零 FFI 依赖，支持 SHA256/SM3 等国密认证 |
+| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) [📄](https://c2j.github.io/hepta-dbcli/) | 客户端 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/hepta-dbcli/hepta-dbcli-architecture.html) | 多数据库 CLI + MCP Server，支持 MySQL/PolarDB-X/Oracle/GaussDB，一次性执行 + 交互式 REPL + 跨库 delta-diff + OS 密钥链，只读安全 |
+| [**astgrep**](https://github.com/c2j/astgrep) [📄](https://c2j.github.io/astgrep/) | 安全 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/astgrep/astgrep-architecture.html) | 多语言静态代码安全分析(SAST)，Semgrep 风格规则 + 污点分析，GaussDB 方言走 ogsql-parser，MCP Server 模式 |
+| [**CodeRoughcollie**](https://github.com/c2j/CodeRoughcollie) [📄](https://c2j.github.io/CodeRoughcollie/) | 评审 | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/CodeRoughcollie/CodeRoughcollie-architecture.html) | 静态 + 动态混合代码审核，消费 ogexplain-analyzer 28 条规则 + 真实 EXPLAIN + 复杂度评估 + astgrep 安全规则 |
 
 ---
 
@@ -240,15 +240,15 @@ Heptadecagon 的基石层多数据库客户端（understructure），CLI + MCP S
 
 | 工具 | MCP 工具数 | 能力 |
 |------|-----------|------|
-| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | 7 | SQL 解析、格式化、校验、JSON 往返、XML/Java SQL 提取 |
-| [**rust-opengauss**](https://github.com/c2j/rust-opengauss) | 6 | 数据库连接、表结构查询、只读 SQL 执行、执行计划 |
-| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | 7 | 多数据库连接、表结构查询、只读 SQL 执行、执行计划、跨库 delta-diff |
-| [**metamorphosis**](https://github.com/c2j/metamorphosis) | 6 | SQL 重写、探针建议、规则列表、等价性验证、Schema 提取、存储过程内联 |
-| [**grep-excel**](https://github.com/c2j/grep-excel) | 19 | Excel/CSV 导入、搜索、SQL 执行、数据读写、物化临时表、导出、保存 |
-| [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) | 5 | 执行计划诊断、计划解析、规则列表、优化建议、复杂度评分 |
-| [**codeweb**](https://github.com/c2j/codeweb) | 6 | 图谱统计、节点列表、节点详情、调用链追踪、SQL 搜索、声明式查询 |
-| [**flux-gauss**](https://github.com/c2j/flux-gauss) | 2 | 存储过程校验、存储过程转 Java 项目 |
-| [**astgrep**](https://github.com/c2j/astgrep) | 4 | 代码分析、规则校验、规则列表、语言列表 |
+| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) [📄](https://c2j.github.io/ogsql-parser/) | 7 | SQL 解析、格式化、校验、JSON 往返、XML/Java SQL 提取 |
+| [**rust-opengauss**](https://github.com/c2j/rust-opengauss) [📄](https://c2j.github.io/rust-opengauss/) | 6 | 数据库连接、表结构查询、只读 SQL 执行、执行计划 |
+| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) [📄](https://c2j.github.io/hepta-dbcli/) | 7 | 多数据库连接、表结构查询、只读 SQL 执行、执行计划、跨库 delta-diff |
+| [**metamorphosis**](https://github.com/c2j/metamorphosis) [📄](https://c2j.github.io/metamorphosis/) | 6 | SQL 重写、探针建议、规则列表、等价性验证、Schema 提取、存储过程内联 |
+| [**grep-excel**](https://github.com/c2j/grep-excel) [📄](https://c2j.github.io/grep-excel/) | 19 | Excel/CSV 导入、搜索、SQL 执行、数据读写、物化临时表、导出、保存 |
+| [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) [📄](https://c2j.github.io/ogexplain-analyzer/) | 5 | 执行计划诊断、计划解析、规则列表、优化建议、复杂度评分 |
+| [**codeweb**](https://github.com/c2j/codeweb) [📄](https://c2j.github.io/codeweb/) | 6 | 图谱统计、节点列表、节点详情、调用链追踪、SQL 搜索、声明式查询 |
+| [**flux-gauss**](https://github.com/c2j/flux-gauss) [📄](https://c2j.github.io/flux-gauss/) | 2 | 存储过程校验、存储过程转 Java 项目 |
+| [**astgrep**](https://github.com/c2j/astgrep) [📄](https://c2j.github.io/astgrep/) | 4 | 代码分析、规则校验、规则列表、语言列表 |
 
 所有可运行 MCP Server 均基于 [rmcp](https://crates.io/crates/rmcp) Rust SDK 实现（flux-gauss 同时提供 Python FastMCP 引擎），统一 stdio 传输，配置方式一致：
 
@@ -510,18 +510,18 @@ Each tool works independently while forming an organic whole through the shared 
 
 | Tool | Role | Lang | Architecture | Summary |
 |------|------|------|------|---------|
-| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | Foundation | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogsql-parser/ogsql-parser-architecture.html) | Hand-written recursive descent SQL parser — 724 keywords, 219+ statement types, 1980+ tests, 53 anti-pattern lint rules, full openGauss/GaussDB dialect coverage; 4-way benchmark vs sqlparser-rs/pglast/JSqlParser — 2.4–423× throughput, 100% GaussDB dialect success |
-| [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) | Diagnostics | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogexplain-analyzer/ogexplain-analyzer-architecture.html) | EXPLAIN plan parser + 25 diagnostic rules with optimization suggestions, MCP Server mode; diagnostic accuracy benchmarked against the [`ogagila`](https://github.com/c2j/ogagila) sample DB (Precision/Recall/F1) |
-| [**metamorphosis**](https://github.com/c2j/metamorphosis) | Rewriting | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/metamorphosis/metamorphosis-architecture.html) | SQL semantic rewriting engine with pluggable rule chain on AST |
-| [**codeweb**](https://github.com/c2j/codeweb) | Graph | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/codeweb/codeweb-architecture.html) | Cross SQL + Java + MyBatis semantic call graph — full `Java Method → Mapper → SQL → Stored Procedure` chain tracing, MCP Server mode |
-| [**grep-excel**](https://github.com/c2j/grep-excel) | Data | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/grep-excel/grep-excel-architecture.html) | DuckDB-powered Excel/CSV search engine with TUI + MCP Server mode |
-| [**WDRProbe**](https://github.com/c2j/WDRProbe) | Operations | Rust+TS | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/WDRProbe/WDRProbe-architecture.html) | GaussDB WDR report desktop analysis tool |
-| [**flux-gauss**](https://github.com/c2j/flux-gauss) | Migration | Python | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/flux-gauss/flux-gauss-architecture.html) | GaussDB stored procedure → Java + iBatis service auto-conversion, MCP Server mode |
-| [**SP-Complexity-Evaluator**](https://github.com/c2j/SP-Complexity-Evaluator) | Assessment | Java | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/SP-Complexity-Evaluator/SP-Complexity-Evaluator-architecture.html) | SQL and stored procedure complexity scoring service with multi-dialect support |
-| [**rust-opengauss**](https://github.com/c2j/rust-opengauss) | Driver | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/rust-opengauss/rust-opengauss-architecture.html) | Native GaussDB / openGauss Rust driver + MCP Server, zero FFI, SHA256/SM3 auth support |
-| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | Client | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/hepta-dbcli/hepta-dbcli-architecture.html) | Multi-database CLI + MCP Server for MySQL/PolarDB-X/Oracle/GaussDB — one-shot execution, interactive REPL, cross-DB delta-diff, OS keychain, read-only safety |
-| [**astgrep**](https://github.com/c2j/astgrep) | Security | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/astgrep/astgrep-architecture.html) | Multi-language static code security analysis (SAST), Semgrep-style rules + taint analysis, GaussDB dialect via ogsql-parser, MCP Server mode |
-| [**CodeRoughcollie**](https://github.com/c2j/CodeRoughcollie) | Review | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/CodeRoughcollie/CodeRoughcollie-architecture.html) | Static + dynamic hybrid code review — consumes ogexplain-analyzer's 28 diagnostic rules + real EXPLAIN + complexity scoring + astgrep security rules |
+| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) [📄](https://c2j.github.io/ogsql-parser/) | Foundation | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogsql-parser/ogsql-parser-architecture.html) | Hand-written recursive descent SQL parser — 724 keywords, 219+ statement types, 1980+ tests, 53 anti-pattern lint rules, full openGauss/GaussDB dialect coverage; 4-way benchmark vs sqlparser-rs/pglast/JSqlParser — 2.4–423× throughput, 100% GaussDB dialect success |
+| [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) [📄](https://c2j.github.io/ogexplain-analyzer/) | Diagnostics | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/ogexplain-analyzer/ogexplain-analyzer-architecture.html) | EXPLAIN plan parser + 25 diagnostic rules with optimization suggestions, MCP Server mode; diagnostic accuracy benchmarked against the [`ogagila`](https://github.com/c2j/ogagila) sample DB (Precision/Recall/F1) |
+| [**metamorphosis**](https://github.com/c2j/metamorphosis) [📄](https://c2j.github.io/metamorphosis/) | Rewriting | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/metamorphosis/metamorphosis-architecture.html) | SQL semantic rewriting engine with pluggable rule chain on AST |
+| [**codeweb**](https://github.com/c2j/codeweb) [📄](https://c2j.github.io/codeweb/) | Graph | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/codeweb/codeweb-architecture.html) | Cross SQL + Java + MyBatis semantic call graph — full `Java Method → Mapper → SQL → Stored Procedure` chain tracing, MCP Server mode |
+| [**grep-excel**](https://github.com/c2j/grep-excel) [📄](https://c2j.github.io/grep-excel/) | Data | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/grep-excel/grep-excel-architecture.html) | DuckDB-powered Excel/CSV search engine with TUI + MCP Server mode |
+| [**WDRProbe**](https://github.com/c2j/WDRProbe) [📄](https://c2j.github.io/WDRProbe/) | Operations | Rust+TS | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/WDRProbe/WDRProbe-architecture.html) | GaussDB WDR report desktop analysis tool |
+| [**flux-gauss**](https://github.com/c2j/flux-gauss) [📄](https://c2j.github.io/flux-gauss/) | Migration | Python | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/flux-gauss/flux-gauss-architecture.html) | GaussDB stored procedure → Java + iBatis service auto-conversion, MCP Server mode |
+| [**SP-Complexity-Evaluator**](https://github.com/c2j/SP-Complexity-Evaluator) [📄](https://c2j.github.io/SP-Complexity-Evaluator/) | Assessment | Java | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/SP-Complexity-Evaluator/SP-Complexity-Evaluator-architecture.html) | SQL and stored procedure complexity scoring service with multi-dialect support |
+| [**rust-opengauss**](https://github.com/c2j/rust-opengauss) [📄](https://c2j.github.io/rust-opengauss/) | Driver | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/rust-opengauss/rust-opengauss-architecture.html) | Native GaussDB / openGauss Rust driver + MCP Server, zero FFI, SHA256/SM3 auth support |
+| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) [📄](https://c2j.github.io/hepta-dbcli/) | Client | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/hepta-dbcli/hepta-dbcli-architecture.html) | Multi-database CLI + MCP Server for MySQL/PolarDB-X/Oracle/GaussDB — one-shot execution, interactive REPL, cross-DB delta-diff, OS keychain, read-only safety |
+| [**astgrep**](https://github.com/c2j/astgrep) [📄](https://c2j.github.io/astgrep/) | Security | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/astgrep/astgrep-architecture.html) | Multi-language static code security analysis (SAST), Semgrep-style rules + taint analysis, GaussDB dialect via ogsql-parser, MCP Server mode |
+| [**CodeRoughcollie**](https://github.com/c2j/CodeRoughcollie) [📄](https://c2j.github.io/CodeRoughcollie/) | Review | Rust | [查看](https://c2j.github.io/GaussDB_Heptadecagon/docs/architecture/CodeRoughcollie/CodeRoughcollie-architecture.html) | Static + dynamic hybrid code review — consumes ogexplain-analyzer's 28 diagnostic rules + real EXPLAIN + complexity scoring + astgrep security rules |
 
 ---
 
@@ -636,15 +636,15 @@ Static + dynamic hybrid code review tool that aggregates the entire ecosystem's 
 
 | Tool | MCP Tools | Capabilities |
 |------|-----------|-------------|
-| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) | 7 | SQL parsing, formatting, validation, JSON round-trip, XML/Java SQL extraction |
-| [**rust-opengauss**](https://github.com/c2j/rust-opengauss) | 6 | Database connectivity, table metadata, read-only SQL execution, execution plans |
-| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) | 7 | Multi-database connectivity, table metadata, read-only SQL execution, execution plans, cross-DB delta-diff |
-| [**metamorphosis**](https://github.com/c2j/metamorphosis) | 6 | SQL rewriting, probe suggestions, rule listing, equivalence verification, schema extraction, procedure inlining |
-| [**grep-excel**](https://github.com/c2j/grep-excel) | 19 | Excel/CSV import, search, SQL execution, data read/write, temp-table materialize, export, save |
-| [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) | 5 | EXPLAIN diagnostics, plan parsing, rule listing, optimization suggestions, complexity scoring |
-| [**codeweb**](https://github.com/c2j/codeweb) | 6 | Graph stats, node listing, node detail, call-chain tracing, SQL search, declarative queries |
-| [**flux-gauss**](https://github.com/c2j/flux-gauss) | 2 | Stored procedure validation, stored procedure → Java project conversion |
-| [**astgrep**](https://github.com/c2j/astgrep) | 4 | Code analysis, rule validation, rule listing, language listing |
+| [**ogsql-parser**](https://github.com/c2j/ogsql-parser) [📄](https://c2j.github.io/ogsql-parser/) | 7 | SQL parsing, formatting, validation, JSON round-trip, XML/Java SQL extraction |
+| [**rust-opengauss**](https://github.com/c2j/rust-opengauss) [📄](https://c2j.github.io/rust-opengauss/) | 6 | Database connectivity, table metadata, read-only SQL execution, execution plans |
+| [**hepta-dbcli**](https://github.com/c2j/hepta-dbcli) [📄](https://c2j.github.io/hepta-dbcli/) | 7 | Multi-database connectivity, table metadata, read-only SQL execution, execution plans, cross-DB delta-diff |
+| [**metamorphosis**](https://github.com/c2j/metamorphosis) [📄](https://c2j.github.io/metamorphosis/) | 6 | SQL rewriting, probe suggestions, rule listing, equivalence verification, schema extraction, procedure inlining |
+| [**grep-excel**](https://github.com/c2j/grep-excel) [📄](https://c2j.github.io/grep-excel/) | 19 | Excel/CSV import, search, SQL execution, data read/write, temp-table materialize, export, save |
+| [**ogexplain-analyzer**](https://github.com/c2j/ogexplain-analyzer) [📄](https://c2j.github.io/ogexplain-analyzer/) | 5 | EXPLAIN diagnostics, plan parsing, rule listing, optimization suggestions, complexity scoring |
+| [**codeweb**](https://github.com/c2j/codeweb) [📄](https://c2j.github.io/codeweb/) | 6 | Graph stats, node listing, node detail, call-chain tracing, SQL search, declarative queries |
+| [**flux-gauss**](https://github.com/c2j/flux-gauss) [📄](https://c2j.github.io/flux-gauss/) | 2 | Stored procedure validation, stored procedure → Java project conversion |
+| [**astgrep**](https://github.com/c2j/astgrep) [📄](https://c2j.github.io/astgrep/) | 4 | Code analysis, rule validation, rule listing, language listing |
 
 All runnable MCP Servers are built on the [rmcp](https://crates.io/crates/rmcp) Rust SDK (flux-gauss also provides a Python FastMCP engine), using stdio transport with a consistent configuration pattern:
 
